@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold">People List</h1>
+            <a href="/person/new" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Add Person</a>
+        </div>
+        
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="p-3 border">Name</th>
+                    <th class="p-3 border">Age</th>
+                    <th class="p-3 border">Gender</th>
+                    <th class="p-3 border">Mobile</th>
+                    <th class="p-3 border text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (people.length > 0) { %>
+                    <% people.forEach(person => { %>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 border"><%= person.name %></td>
+                            <td class="p-3 border"><%= person.age %></td>
+                            <td class="p-3 border"><%= person.gender %></td>
+                            <td class="p-3 border"><%= person.mobileNumber %></td>
+                            <td class="p-3 border text-center">
+                                <a href="/person/<%= person._id %>/edit" class="text-blue-500 hover:underline mr-2">Edit</a>
+                                <a href="/person/<%= person._id %>/delete" class="text-red-500 hover:underline">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" class="p-3 border text-center text-gray-500">No people found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
