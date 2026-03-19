@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const methodOverride = require('method-override');
 const dotenv = require('dotenv');
 const path = require('path');
+const { MongoMemoryServer } = require('mongodb-memory-server');
 
 const Person = require('./models/Person');
 
@@ -16,21 +17,19 @@ app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const mongooseOptions = {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-    serverSelectionTimeoutMS: 30000,
-    socketTimeoutMS: 45000,
-};
-
-mongoose.connect(process.env.MONGODB_URI, mongooseOptions)
-    .then(() => {
-        console.log('Connected to MongoDB Atlas');
-    })
-    .catch((err) => {
-        console.error('MongoDB connection error:', err.message);
+async function connectDB() {
+    try {
+        const mongod = await MongoMemoryServer.create();
+        const uri = mongod.getUri();
+        await mongoose.connect(uri);
+        console.log('Connected to MongoDB (In-Memory)');
+    } catch (err) {
+        console.error('Could not connect to MongoDB:', err.message);
         process.exit(1);
-    });
+    }
+}
+
+connectDB();
 
 app.get('/person', async (req, res) => {
     try {
